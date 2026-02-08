@@ -6,75 +6,97 @@
 <title>المدرسة الذكية</title>
 
 <style>
-body{
-    font-family: Arial;
-    background:#f5f5f5;
-    text-align:center;
-    direction:rtl;
-    padding:20px;
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
-.card{
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
-    max-width:400px;
-    margin:auto;
+html, body{
+height:100%;
+width:100%;
+overflow:hidden;
+font-family: Arial;
+direction: rtl;
+}
+
+body{
+background:#0f3d2e;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+height:70px;
+background:#000;
+color:white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 25px;
+font-size:18px;
+}
+
+.lesson-title{
+font-size:22px;
+font-weight:bold;
+text-align:center;
+flex:1;
+}
+
+.board{
+flex:1;
+background:#1b1b1b;
+color:white;
+padding:40px;
+font-size:28px;
+line-height:2.2;
+overflow:auto;
+}
+
+.footer{
+height:90px;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
 }
 
 button{
-    background:#4CAF50;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:16px;
-}
-
-button:hover{
-    background:#45a049;
-}
-
-#lesson{
-    display:none;
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card" id="login">
-    <h2>المدرسة الذكية</h2>
-    <p>من برمجة أبو علي AI-King</p>
-    <p>01033344421</p>
-    <button onclick="enter()">دخول الطالب</button>
+<div class="header">
+<div id="date"></div>
+<div class="lesson-title">المدرسة الذكية</div>
+<div></div>
 </div>
 
-<div class="card" id="lesson">
-    <h3>قصة حرف الدال</h3>
-    <p id="teacherText"></p>
-    <button onclick="reply()">ردي يا أميرة 🎤</button>
+<div class="board" id="board">
+مرحبًا بكم في المدرسة الذكية 👑
+</div>
+
+<div class="footer">
+<button onclick="start()">ابدأ</button>
 </div>
 
 <script>
-function enter(){
-    document.getElementById("login").style.display="none";
-    document.getElementById("lesson").style.display="block";
-    speak("أهلاً يا أميرة 🌸 عاملة ايه النهارده؟");
-}
+document.getElementById("date").innerText =
+new Date().toLocaleDateString("ar-EG");
 
-function speak(text){
-    document.getElementById("teacherText").innerText=text;
-    const speech=new SpeechSynthesisUtterance(text);
-    speech.lang="ar-EG";
-    speech.rate=0.9;
-    speechSynthesis.speak(speech);
-}
-
-function reply(){
-    speak("مستنياكي تردي عليا يا أميرة 😊");
+function start(){
+document.getElementById("board").innerHTML =
+"السبورة الآن ملء الشاشة بالكامل 🎓";
 }
 </script>
 
