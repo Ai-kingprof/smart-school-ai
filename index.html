@@ -6,67 +6,63 @@
 <title>المدرسة الذكية</title>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html, body{
-height:100%;
-width:100%;
-overflow:hidden;
-font-family: Arial;
-direction: rtl;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:Arial;direction:rtl;}
 
 body{
 background:#0f3d2e;
 display:flex;
 flex-direction:column;
+color:white;
 }
 
 .header{
 height:70px;
 background:#000;
-color:white;
 display:flex;
 align-items:center;
 justify-content:space-between;
 padding:0 25px;
-font-size:18px;
 }
 
 .lesson-title{
+flex:1;
+text-align:center;
 font-size:22px;
 font-weight:bold;
-text-align:center;
-flex:1;
 }
 
 .board{
 flex:1;
 background:#1b1b1b;
-color:white;
 padding:40px;
 font-size:28px;
 line-height:2.2;
 overflow:auto;
 }
 
-.footer{
-height:90px;
+.controls{
+height:100px;
 background:#000;
 display:flex;
 justify-content:center;
 align-items:center;
+gap:10px;
+}
+
+input{
+padding:15px;
+font-size:18px;
+border-radius:8px;
+border:none;
+width:250px;
 }
 
 button{
-padding:15px 30px;
-font-size:20px;
+padding:15px 25px;
+font-size:18px;
 border:none;
-border-radius:10px;
+border-radius:8px;
 background:#4CAF50;
 color:white;
 cursor:pointer;
@@ -78,25 +74,49 @@ cursor:pointer;
 
 <div class="header">
 <div id="date"></div>
-<div class="lesson-title">المدرسة الذكية</div>
+<div class="lesson-title">قصة حرف الدال</div>
 <div></div>
 </div>
 
 <div class="board" id="board">
-مرحبًا بكم في المدرسة الذكية 👑
+أهلاً يا أميرة 🌸 جاهزة نبدأ؟
 </div>
 
-<div class="footer">
-<button onclick="start()">ابدأ</button>
+<div class="controls">
+<input id="userInput" placeholder="اكتبي ردك هنا">
+<button onclick="send()">إرسال</button>
 </div>
 
 <script>
 document.getElementById("date").innerText =
 new Date().toLocaleDateString("ar-EG");
 
-function start(){
-document.getElementById("board").innerHTML =
-"السبورة الآن ملء الشاشة بالكامل 🎓";
+const board = document.getElementById("board");
+
+async function send(){
+const input = document.getElementById("userInput").value;
+if(!input) return;
+
+board.innerHTML += "<br><br><span style='color:yellow'>أميرة: "+input+"</span>";
+
+const response = await fetch("/api/chat",{
+method:"POST",
+headers:{ "Content-Type":"application/json"},
+body:JSON.stringify({ message: input })
+});
+
+const data = await response.json();
+
+board.innerHTML += "<br><br>"+data.reply;
+
+speak(data.reply);
+document.getElementById("userInput").value="";
+}
+
+function speak(text){
+let u = new SpeechSynthesisUtterance(text);
+u.lang="ar-EG";
+speechSynthesis.speak(u);
 }
 </script>
 
